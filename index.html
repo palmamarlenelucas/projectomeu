@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>viva</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <!-- BARRA ACESSIBILIDADE -->
+<div class="accessibility-tools">
+    <button class="tool-btn" onclick="toggleContrast()">🌓 Contraste</button>
+    <button class="tool-btn" onclick="changeFontSize(2)">A+</button>
+    <button class="tool-btn" onclick="changeFontSize(-2)">A-</button>
+</div>
+
+<!-- ================= WELCOME ================= -->
+<section id="welcome" class="screen active">
+    <div style="text-align: center; margin: auto 0;">
+        <img src="Logo VIVA_ Saúde, Apoio e Esperança (9).png" alt="Logo VIVA" onerror="this.src='https://via.placeholder.com/150?text=VIVA'" style="max-width: 150px;">
+        <h1>VIVA</h1>
+        <p>Saúde digna, para pessoas vivendo com HIV</p>
+        <button class="btn" onclick="goTo('cadastro')">Começar</button>
+    </div>
+</section>
+
+<!-- ================= CADASTRO ================= -->
+<section id="cadastro" class="screen">
+    <header class="header">
+        <button class="tool-btn" onclick="goTo('welcome')">←</button>
+        <h2>Criar Conta</h2>
+    </header>
+    <div class="card">
+        <label>Nome ou Apelido</label>
+        <input type="text" id="reg-nome" placeholder="Ex: Esperança14">
+
+        <label>Número de Telefone</label>
+        <input type="tel" placeholder="Ex: 84xxxxxxx">
+
+        <label>Senha</label>
+        <input type="password" placeholder="Ex: senha123">
+
+        <p style="font-size: 12px; color: var(--text-muted); margin: 10px 0;">
+            🔐 Cadastro 100% anónimo <br>
+            Nenhum dado clínico solicitado
+        </p>
+
+        <button class="btn" onclick="realizarCadastro()">Cadastrar</button>
+    </div>
+</section>
+
+<!-- ================= LEMBRETE ================= -->
+<section id="lembrete" class="screen">
+    <header class="header">
+        <button class="tool-btn" onclick="goTo('cadastro')">←</button>
+        <h2>Lembrete / Alarme</h2>
+    </header>
+
+    <div class="card">
+        <label>⏰ Definir Alarme da Medicação</label> 
+        <input type="time">
+
+        <label>🎵 Escolher Música</label> 
+        <select id="musicaSelect">
+            <option>sedative-110241.mp3</option>
+            <option>Beijo de vaqueiro.mp3</option>
+            <option>Bruno Mars - Talking to the Moon.mp3</option>
+            <option>Bruno Mars - It Will Rain.mp3</option>
+            <option>Bruno Mars - Treasure.mp3</option>
+            <option>Celso-Notico-Ntlhango-Wa-Vatxopi.mp3</option>
+            <option>Justino-Ubakka-Khoma.mp3</option>
+            <option>FREE-BEATS-Amapiano.mp3</option>
+            <option>Justino-Ubakka-Xikweneti.mp3</option>
+            <option>Liloca-Xavito.mp3</option>
+            <option>Wenda-Wazimu-Polite-Notice.mp3</option>
+            <option>Liloca-Nimukumile.mp3</option>
+            <option>Justino-Ubakka-Ukwini.mp3</option>
+            <option>Justino-Ubakka-Madzukutani.mp3</option>
+            <option>Justino-Ubakka-Khoma.mp3</option>
+            <option>Lizha James - Só Mais uma Vez.mp3</option>
+        </select>
+
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <button class="btn success" onclick="registrarDose('regular')">✔ Tomei</button>
+            <button class="btn risco" onclick="registrarDose('risco')">✖ Não consegui</button>
+        </div>
+
+        <p style="font-size: 13px; font-style: italic; margin-top: 15px; text-align: center;">
+            🌱 “Você está fazendo o melhor que pode. Um dia de cada vez.”
+        </p>
+
+        <button class="btn" onclick="goTo('comunidade')">Ir para Comunidade</button>
+    </div>
+</section>
+
+<!-- ================= COMUNIDADE ================= -->
+<section id="comunidade" class="screen">
+    <header class="community-header">
+        <img src="Logo VIVA_ Saúde, Apoio e Esperança (9).png" alt="Logo" onerror="this.src='https://via.placeholder.com/40'">
+        <h2 style="flex:1">Comunidade</h2>
+        <div class="community-icons">
+            <button class="nav-item" onclick="goTo('chat')">💬</button>
+            <button class="nav-item" onclick="goTo('estatisticas')">📊</button>
+        </div>
+    </header>
+
+    <div class="card">
+        <textarea id="postInput" placeholder="Partilhe algo para apoiar alguém…"></textarea>
+        <button class="btn" onclick="publicarPost()">Publicar</button>
+    </div>
+
+    <div id="postsContainer"></div>
+
+    <nav class="nav-bar">
+        <button class="nav-item" onclick="goTo('dashboard')">🏠</button>
+        <button class="nav-item" onclick="goTo('comunidade')">👥</button>
+        <button class="nav-item" onclick="goTo('chat')">💬</button>
+        <button class="nav-item" onclick="goTo('estatisticas')">📊</button>
+    </nav>
+</section>
+
+<!-- ================= CHAT ================= -->
+<section id="chat" class="screen">
+    <header class="header">
+        <button class="tool-btn" onclick="goTo('comunidade')">←</button>
+        <h2>Chat e IA</h2>
+    </header>
+
+    <div class="card">
+        <h3>🤖 Assistente Virtual</h3>
+        <div id="mensagensIA" class="chat-messages-ia"></div>
+        <div style="display:flex; gap:5px;">
+            <input type="text" id="iaInput" placeholder="💡 Perguntar à IA…">
+            <button class="btn" style="width:auto; margin:0;" onclick="perguntarIA()">↑</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>👥 Chat Geral</h3>
+        <div id="mensagens" class="chat-messages"></div>
+        <div style="display:flex; gap:5px;">
+            <input type="text" id="chatInput" placeholder="💬 Mensagem…">
+            <button class="btn" style="width:auto; margin:0;" onclick="enviarMensagem()">↑</button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ESTATÍSTICAS ================= -->
+<section id="estatisticas" class="screen">
+    <header class="header">
+        <button class="tool-btn" onclick="goTo('comunidade')">←</button>
+        <h2>Estatísticas Gerais</h2>
+    </header>
+
+    <div class="card">
+        <p>Regular: <strong id="stat-regular">0</strong></p>
+        <progress id="progress-regular" value="0" max="100" style="width:100%"></progress>
+        
+        <p>Em Risco: <strong id="stat-risco">0</strong></p>
+        <progress id="progress-risco" value="0" max="100" style="width:100%"></progress>
+    </div>
+    
+    <script src="script.js"></script>
+    
+</body>
+</html>
